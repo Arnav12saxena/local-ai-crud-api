@@ -1,0 +1,30 @@
+[Unit]
+Description=Local AI-Powered CRUD API (FastAPI + Ollama)
+After=network-online.target ollama.service
+Wants=network-online.target ollama.service
+
+[Service]
+Type=simple
+# Replace with your Linux username and project installation path
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/local-ai-crud-api
+EnvironmentFile=/opt/local-ai-crud-api/.env
+ExecStart=/opt/local-ai-crud-api/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# Keep the service live and auto-restart on crashes
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+
+# Send stdout/stderr directly to systemd journal (view with journalctl)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=local-ai-crud
+
+# Basic hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
