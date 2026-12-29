@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
 from app.database import get_db, init_db
-from app.routers import ai, records
+from app.routers import ai, notes, records
 from app.schemas import HealthResponse
 
 logging.basicConfig(
@@ -55,6 +55,7 @@ def create_app() -> FastAPI:
             default_model=cfg.ollama_model,
         )
 
+    app.include_router(notes.router)
     app.include_router(records.router)
     app.include_router(ai.router)
     return app

@@ -36,6 +36,25 @@ class RecordUpdate(BaseModel):
     model_name: str | None = Field(default=None, max_length=100)
 
 
+class NoteIn(BaseModel):
+    """Payload to create or replace a note."""
+
+    title: str = Field(..., min_length=1, max_length=200)
+    content: str = Field(..., min_length=1)
+
+
+class NoteResponse(BaseModel):
+    """Serialized note returned by /notes endpoints."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    content: str
+    created_at: datetime
+    updated_at: datetime
+
+
 class RecordResponse(BaseModel):
     """Serialized record returned by the API."""
 

@@ -83,6 +83,40 @@ def test_health_check(client: tuple[TestClient, FakeOllamaClient]) -> None:
     assert body["database"] == "connected"
 
 
+def test_notes_crud_lifecycle(client: tuple[TestClient, FakeOllamaClient]) -> None:
+    test_client, _ = client
+
+    create_resp = test_client.post(
+        "/notes",
+        json={"title": "First Note", "content": "Stored in SQLite"},
+    )
+    assert create_resp.status_code == 201
+    note = create_resp.json()
+    assert note["title"] == "First Note"
+
+    list_resp = test_client.get("/notes")
+    assert list_resp.status_code == 200
+    assert len(list_resp.json()) == 1
+
+    get_resp = test_client.get(f"/notes/{note['id']}")
+    assert get_resp.status_code == 200
+    assert get_resp.json()["content"] == "Stored in SQLite"
+
+    put_resp = test_client.put(
+        f"/notes/{note['id']}",
+        json={"title": "Updated Note", "content": "Updated content"},
+    )
+    assert put_resp.status_code == 200
+    assert put_resp.json()["title"] == "Updated Note"
+    assert put_resp.json()["content"] == "Updated content"
+
+    del_resp = test_client.delete(f"/notes/{note['id']}")
+    assert del_resp.status_code == 204
+
+    missing_resp = test_client.get(f"/notes/{note['id']}")
+    assert missing_resp.status_code == 404
+
+
 def test_records_crud_lifecycle(client: tuple[TestClient, FakeOllamaClient]) -> None:
     test_client, _ = client
 
