@@ -154,6 +154,10 @@ sudo journalctl -u local-ai-crud -n 30 --no-pager
 ![POST /ai/ask local Llama response](screenshots/3a-ai-ask.png)
 ![GET /ai/history persisted Q&A record](screenshots/3-ai-ask-history.png)
 
-### 4 & 5. `systemd` Auto-Restart After `SIGKILL` & `journalctl` Logs
-Verified automatic restart from Main PID `2584` to `2641` (`active (running)`, `enabled`) and live HTTP request logs in `journalctl`:
-![systemd status after SIGKILL restart and journalctl logs](screenshots/4-systemd-and-journalctl.png)
+### 4. `systemd` Service Status & Auto-Restart After `SIGKILL`
+Verified automatic restart from Main PID `2584` to `2641` (`active (running)`, `enabled`):
+![systemd status after SIGKILL restart](screenshots/4-systemd-restart.png)
+
+### 5. `journalctl` Service Request Logs
+Verified live HTTP request logs (`GET /notes`, `GET /health`) and restart lifecycle in `journalctl`:
+![journalctl logs showing API requests](screenshots/5-journalctl-logs.png)
