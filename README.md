@@ -144,9 +144,16 @@ sudo journalctl -u local-ai-crud -n 30 --no-pager
 
 ## 4. Verification Screenshots
 
-Add the 5 runtime screenshots in `screenshots/`:
-1. `screenshots/1-ollama-test.png` — `ollama list` output and local model response
-2. `screenshots/2-swagger-crud.png` — `/docs` showing all CRUD endpoints and a successful request
-3. `screenshots/3-ai-ask-history.png` — `/ai/ask` response and saved row in `/ai/history`
-4. `screenshots/4-systemd-restart.png` — `systemctl status` after `SIGKILL` showing `active (running)` with a new PID
-5. `screenshots/5-journalctl-logs.png` — `journalctl` logs showing API requests
+### 1. Local Ollama Model (`ollama list` & `/api/generate`)
+![Ollama list and model generation](screenshots/1-ollama-test.png)
+
+### 2. FastAPI Swagger UI — CRUD (`POST /notes` → `201`)
+![Swagger UI POST /notes response](screenshots/2-swagger-crud.png)
+
+### 3. Local AI Endpoint & Database Persistence (`/ai/ask` & `/ai/history`)
+![POST /ai/ask local Llama response](screenshots/3a-ai-ask.png)
+![GET /ai/history persisted Q&A record](screenshots/3-ai-ask-history.png)
+
+### 4 & 5. `systemd` Auto-Restart After `SIGKILL` & `journalctl` Logs
+Verified automatic restart from Main PID `2584` to `2641` (`active (running)`, `enabled`) and live HTTP request logs in `journalctl`:
+![systemd status after SIGKILL restart and journalctl logs](screenshots/4-systemd-and-journalctl.png)
